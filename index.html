@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#03020a">
+
+    <title>کهکشان دارک</title>
+
+    <!-- فونت فارسی -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- ======================================
+         صفحه شروع
+    ======================================= -->
+
+    <section id="intro" class="intro">
+
+        <!-- ستاره‌های صفحه -->
+        <div id="introStars" class="intro-stars"></div>
+
+
+        <div class="intro-content">
+
+            <div class="intro-symbol">
+                ✦
+            </div>
+
+            <p class="intro-small">
+                به یک دنیای ناشناخته خوش آمدی
+            </p>
+
+            <h1>
+                DARK
+            </h1>
+
+            <div class="intro-line"></div>
+
+            <p class="intro-description">
+                کهکشانی که هر ستاره‌اش
+                <br>
+                یک حرف ناگفته است...
+            </p>
+
+            <button id="enterGalaxy" class="main-button">
+                <span>✦</span>
+                ورود به کهکشان
+            </button>
+
+        </div>
+
+
+        <div class="scroll-hint">
+            ✦
+        </div>
+
+    </section>
+
+
+
+    <!-- ======================================
+         کهکشان اصلی
+    ======================================= -->
+
+    <section id="galaxy" class="galaxy hidden">
+
+        <!-- پس‌زمینه -->
+        <div id="space" class="space">
+
+            <div class="nebula nebula-one"></div>
+            <div class="nebula nebula-two"></div>
+            <div class="nebula nebula-three"></div>
+
+            <div id="backgroundStars" class="background-stars"></div>
+
+            <div id="specialStars" class="special-stars"></div>
+
+            <div id="meteors" class="meteors"></div>
+
+        </div>
+
+
+
+        <!-- ==================================
+             نوار بالا
+        =================================== -->
+
+        <header class="navbar">
+
+            <div class="logo">
+                DARK
+                <span>✦</span>
+            </div>
+
+
+            <nav class="navigation">
+
+                <button class="nav-button active" data-section="home">
+                    خانه
+                </button>
+
+                <button class="nav-button" data-section="stars">
+                    ⭐ ستاره‌ها
+                </button>
+
+                <button class="nav-button" data-section="planets">
+                    🪐 سیاره‌ها
+                </button>
+
+                <button class="nav-button" data-section="game">
+                    🎮 بازی
+                </button>
+
+                <button class="nav-button" data-section="moon">
+                    🌙 ماه
+                </button>
+
+                <button class="nav-button" data-section="secrets">
+                    🕳️ اسرار
+                </button>
+
+            </nav>
+
+
+            <button id="soundButton" class="sound-button" aria-label="صدا">
+                🔇
+            </button>
+
+        </header>
+
+
+
+        <!-- ==================================
+                 محتوای اصلی
+            =================================== -->
+
+        <main id="mainContent" class="main-content">
+
+
+            <!-- ==============================
+                     خانه
+                =============================== -->
+
+            <section id="home" class="page-section active-section">
+
+                <div class="home-center">
+
+                    <div class="orbit">
+
+                        <div class="orbit-ring ring-one"></div>
+                        <div class="orbit-ring ring-two"></div>
+                        <div class="orbit-ring ring-three"></div>
+
+                        <div class="dark-planet">
+                            <span>D</span>
+                        </div>
+
+                    </div>
+
+
+                    <p class="section-eyebrow">
+                        به کهکشان خوش آمدی
+                    </p>
+
+                    <h2>
+                        دنیای <span>دارک</span>
+                    </h2>
+
+                    <p class="home-text">
+                        اینجا جایی است که ستاره‌ها
+                        حرف‌هایی را می‌گویند
+                        که شاید هیچ‌وقت گفته نشوند.
+                    </p>
+
+
+                    <div class="home-actions">
+
+                        <button class="glass-button" data-go="stars">
+                            کشف ستاره‌ها ✨
+                        </button>
+
+                        <button class="glass-button secondary" data-go="game">
+                            شروع بازی 🎮
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                     ستاره‌ها
+                =============================== -->
+
+            <section id="stars" class="page-section">
+
+                <div class="section-container">
+
+                    <div class="section-heading">
+
+                        <span>
+                            ✦ آسمان ناگفته‌ها
+                        </span>
+
+                        <h2>
+                            هر ستاره یک حرف
+                            <strong>نگفته</strong> است
+                        </h2>
+
+                        <p>
+                            روی ستاره‌های درخشان کلیک کن
+                            و ببین چه چیزی برایت پنهان کرده‌اند.
+                        </p>
+
+                    </div>
+
+
+                    <div class="star-counter">
+
+                        <div>
+                            <span id="foundStars">
+                                0
+                            </span>
+
+                            <small>
+                                ستاره کشف شده
+                            </small>
+                        </div>
+
+                        <div class="counter-line">
+
+                            <div id="starProgress" class="counter-progress"></div>
+
+                        </div>
+
+                        <span id="totalStars">
+                            12
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                     سیاره‌ها
+                =============================== -->
+
+            <section id="planets" class="page-section">
+
+                <div class="section-container">
+
+                    <div class="section-heading">
+
+                        <span>
+                            🪐 منظومه ناشناخته
+                        </span>
+
+                        <h2>
+                            سیاره‌های<strong>مخفی</strong>
+                        </h2>
+
+                        <p>
+                            هر سیاره یک دنیای متفاوت در خودش دارد.
+                        </p>
+
+                    </div>
+
+
+                    <div class="planet-grid">
+
+                        <button class="planet-card planet-purple" data-planet="ماه بنفش">
+                            <div class="planet-image">
+                                🪐
+                            </div>
+
+                            <h3>
+                                سیاره‌ی بنفش
+                            </h3>
+
+                            <p>
+                                هنوز کشف نشده
+                            </p>
+                        </button>
+
+
+                        <button class="planet-card planet-blue" data-planet="سیاره آبی">
+                            <div class="planet-image">
+                                🌎
+                            </div>
+
+                            <h3>
+                                سیاره‌ی آبی
+                            </h3>
+
+                            <p>
+                                یک راز در انتظار توست
+                            </p>
+                        </button>
+
+
+                        <button class="planet-card planet-gold" data-planet="سیاره طلایی">
+                            <div class="planet-image">
+                                🪐
+                            </div>
+
+                            <h3>
+                                سیاره‌ی طلایی
+                            </h3>
+
+                            <p>
+                                قفل است
+                            </p>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                     بازی
+                =============================== -->
+
+            <section id="game" class="page-section">
+
+                <div class="section-container">
+
+                    <div class="section-heading">
+
+                        <span>
+                            🎮 مأموریت فضایی
+                        </span>
+
+                        <h2>
+                            شکار
+                            <strong>ستاره‌ها</strong>
+                        </h2>
+
+                        <p>
+                            قبل از تمام شدن زمان،
+                            ستاره‌های درخشان را پیدا کن.
+                        </p>
+
+                    </div>
+
+
+                    <div class="game-panel">
+
+                        <div class="game-info">
+
+                            <div>
+                                <small>
+                                    امتیاز
+                                </small>
+
+                                <strong id="gameScore">
+                                    0
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <small>
+                                    زمان
+                                </small>
+
+                                <strong id="gameTime">
+                                    30
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div id="gameArea" class="game-area">
+
+                            <div class="game-start">
+
+                                <div>
+                                    🎯
+                                </div>
+
+                                <h3>
+                                    آماده‌ای؟
+                                </h3>
+
+                                <p>
+                                    ستاره‌هارو پیدا کن!
+                                </p>
+
+                                <button id="startGame" class="game-button">
+                                    شروع بازی
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div id="gameResult" class="game-result hidden">
+
+                            <div>
+                                🏆
+                            </div>
+
+                            <h3>
+                                مأموریت تمام شد!
+                            </h3>
+
+                            <p>
+                                امتیاز تو:
+                                <strong id="finalScore">
+                                    0
+                                </strong>
+                            </p>
+
+                            <button id="restartGame" class="game-button">
+                                دوباره بازی کن
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                     ماه
+                =============================== -->
+
+            <section id="moon" class="page-section">
+
+                <div class="moon-section">
+
+                    <div class="big-moon">
+
+                        <div class="moon-crater crater-one"></div>
+                        <div class="moon-crater crater-two"></div>
+                        <div class="moon-crater crater-three"></div>
+                        <div class="moon-crater crater-four"></div>
+
+                    </div>
+
+
+                    <div class="moon-text">
+
+                        <span>
+                            🌙 یک تکه از آسمان
+                        </span>
+
+                        <h2>
+                            چیزی برای
+                            <strong>ماه</strong>
+                        </h2>
+
+                        <p>
+                            بعضی حرف‌ها را نمی‌شود
+                            به آدم‌ها گفت؛
+                            شاید بتوان آن‌ها را
+                            به ماه سپرد.
+                        </p>
+
+
+                        <button id="moonMessage" class="glass-button">
+                            حرفم با ماه را بخوان ✦
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==============================
+                     اسرار
+                =============================== -->
+
+            <section id="secrets" class="page-section">
+
+                <div class="section-container">
+
+                    <div class="section-heading">
+
+                        <span>
+                            🕳️ منطقه ممنوعه
+                        </span>
+
+                        <h2>
+                            پشت
+                            <strong>سیاه‌چاله</strong>
+                            چیست؟
+                        </h2>
+
+                        <p>
+                            بعضی چیزها قرار نیست
+                            از همان اول پیدا شوند.
+                        </p>
+
+                    </div>
+
+
+                    <div class="black-hole-container">
+
+                        <button id="blackHole" class="black-hole">
+
+                            <span></span>
+
+                        </button>
+
+
+                        <p>
+                            برای کشف راز،
+                            روی سیاه‌چاله کلیک کن...
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- ==================================
+                 پنجره پیام ستاره
+            =================================== -->
+
+        <div id="messageModal" class="modal hidden">
+
+            <div class="modal-box">
+
+                <button class="modal-close" id="closeMessage">
+                    ×
+                </button>
+
+                <div class="modal-star">
+                    ✦
+                </div>
+
+                <span class="modal-label">
+                    پیامی از یک ستاره
+                </span>
+
+                <p id="starMessage">
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================
+                 پیام ماه
+            =================================== -->
+
+        <div id="moonModal" class="modal hidden">
+
+            <div class="modal-box">
+
+                <button class="modal-close" id="closeMoon">
+                    ×
+                </button>
+
+                <div class="modal-star">
+                    🌙
+                </div>
+
+                <span class="modal-label">
+                    حرفی برای ماه(تو)
+                </span>
+
+                <p>
+                 ماه عزیز، بابت وجودت و روشن بخش بودنت از تو ممنونم
+                زیباییت را حتی نمی‌شودبا ماه مقایسه کرد
+                تو زیباترین و دست نیافتنی ترین  آرزوی ممکن هستی
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================
+                 پیام سیاره
+            =================================== -->
+
+        <div id="planetModal" class="modal hidden">
+
+            <div class="modal-box">
+
+                <button class="modal-close" id="closePlanet">
+                    ×
+                </button>
+
+                <div class="modal-star">
+                    🪐
+                </div>
+
+                <span class="modal-label">
+                    سیگنال دریافت شد
+                </span>
+
+                <p id="planetMessage">
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================
+                 پیام سیاه‌چاله
+            =================================== -->
+
+        <div id="secretModal" class="modal hidden">
+
+            <div class="modal-box secret-modal">
+
+                <button class="modal-close" id="closeSecret">
+                    ×
+                </button>
+
+                <div class="modal-star">
+                    🖤
+                </div>
+
+                <span class="modal-label">
+                    راز کشف شد
+                </span>
+
+                <p>
+                    بعضی رازها وقتی پیدا می‌شوند،
+                    دیگر راز نیستند...
+                    اما این یکی هنوز تمام نشده.
+                </p>
+
+                <small>
+                    ادامه‌ی این بخش به زودی کشف خواهد شد...
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================
+                 پیام بازی
+            =================================== -->
+
+        <div id="winModal" class="modal hidden">
+
+            <div class="modal-box">
+
+                <div class="modal-star">
+                    🏆
+                </div>
+
+                <span class="modal-label">
+                    آفرین!
+                </span>
+
+                <p>
+                    تو موفق شدی
+                    بخشی از کهکشان را کشف کنی.
+                </p>
+
+                <button id="closeWin" class="glass-button">
+                    ادامه‌ی کشف ✦
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================
+             صدا
+        =================================== -->
+
+        <audio id="ambientSound" loop preload="none"></audio>
+
+        <audio id="clickSound" preload="none"></audio>
+
+        <audio id="whooshSound" preload="none"></audio>
+
+        <audio id="successSound" preload="none"></audio>
+
+    </section>
+
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

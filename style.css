@@ -1,0 +1,2345 @@
+/* ==================================================
+   تنظیمات اصلی
+================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+
+    --bg: #03020a;
+    --bg-soft: #080615;
+
+    --purple: #9b8cff;
+    --purple-light: #d8d1ff;
+
+    --text: #ffffff;
+    --text-soft: #aaa5bd;
+    --text-dark: #777286;
+
+    --glass: rgba(18, 14, 35, 0.62);
+
+    --border: rgba(205, 195, 255, 0.18);
+
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+}
+
+
+button {
+    font-family: inherit;
+}
+
+
+/* ==================================================
+   صفحه شروع
+================================================== */
+
+.intro {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(circle at 50% 45%,
+            rgba(95, 75, 170, 0.16),
+            transparent 30%),
+
+        radial-gradient(circle at 20% 80%,
+            rgba(50, 35, 100, 0.12),
+            transparent 30%),
+
+        #020107;
+
+    transition:
+        opacity 1.4s ease,
+        transform 1.4s ease;
+
+}
+
+
+.intro.exit {
+
+    opacity: 0;
+
+    transform: scale(1.15);
+
+    pointer-events: none;
+
+}
+
+
+.intro-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+.intro-symbol {
+
+    font-size: 30px;
+
+    color: white;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 0 15px white,
+        0 0 35px var(--purple);
+
+    animation:
+        symbolFloat 3s ease-in-out infinite;
+
+}
+
+
+@keyframes symbolFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+
+.intro-small {
+
+    color: #9993b0;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.intro h1 {
+
+    direction: ltr;
+
+    font-family: Arial, sans-serif;
+
+    font-size:
+        clamp(75px, 17vw, 170px);
+
+    font-weight: 800;
+
+    letter-spacing:
+        clamp(10px, 3vw, 25px);
+
+    margin-left:
+        clamp(10px, 3vw, 25px);
+
+    background:
+
+        linear-gradient(180deg,
+            #ffffff 5%,
+            #d3ccff 45%,
+            #6e668c 100%);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    filter:
+        drop-shadow(0 0 25px rgba(155, 140, 255, 0.3));
+
+}
+
+
+.intro-line {
+
+    width: 100px;
+
+    height: 1px;
+
+    margin:
+        5px 0 20px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            var(--purple-light),
+            transparent);
+
+}
+
+
+.intro-description {
+
+    color: #aaa5bd;
+
+    font-size: 16px;
+
+    line-height: 2;
+
+    margin-bottom: 32px;
+
+}
+
+
+.main-button {
+
+    border: 1px solid rgba(210, 200, 255, 0.35);
+
+    background:
+        rgba(40, 32, 70, 0.5);
+
+    color: white;
+
+    padding:
+        14px 30px;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 30px rgba(120, 100, 255, 0.15);
+
+    transition:
+        transform 0.3s,
+        background 0.3s,
+        box-shadow 0.3s;
+
+}
+
+
+.main-button span {
+
+    margin-left: 8px;
+
+    color: var(--purple-light);
+
+}
+
+
+.main-button:hover {
+
+    transform:
+        translateY(-4px) scale(1.03);
+
+    background:
+        rgba(90, 75, 150, 0.3);
+
+    box-shadow:
+        0 0 40px rgba(150, 130, 255, 0.28);
+
+}
+
+
+.scroll-hint {
+
+    position: absolute;
+
+    bottom: 25px;
+
+    color: #625d73;
+
+    animation:
+        hintFloat 2s infinite;
+
+}
+
+
+@keyframes hintFloat {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+
+}
+
+
+/* ==================================================
+   ستاره‌های صفحه شروع
+================================================== */
+
+.intro-stars {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+}
+
+
+.intro-star {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 7px white;
+
+    animation:
+        introTwinkle ease-in-out infinite;
+
+}
+
+
+@keyframes introTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==================================================
+   ابزارها
+================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==================================================
+   کهکشان
+================================================== */
+
+.galaxy {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background: #020108;
+
+}
+
+
+.space {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+}
+
+
+.nebula {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(70px);
+
+    pointer-events: none;
+
+}
+
+
+.nebula-one {
+
+    width: 550px;
+
+    height: 550px;
+
+    left: -200px;
+
+    top: 10%;
+
+    background:
+        rgba(90, 55, 180, 0.10);
+
+}
+
+
+.nebula-two {
+
+    width: 500px;
+
+    height: 500px;
+
+    right: -180px;
+
+    top: 40%;
+
+    background:
+        rgba(55, 75, 170, 0.08);
+
+}
+
+
+.nebula-three {
+
+    width: 350px;
+
+    height: 350px;
+
+    left: 40%;
+
+    bottom: -200px;
+
+    background:
+        rgba(130, 65, 180, 0.08);
+
+}
+
+
+/* ==================================================
+   ستاره‌های پس‌زمینه
+================================================== */
+
+.background-stars {
+
+    position: absolute;
+
+    inset: 0;
+
+}
+
+
+.bg-star {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 5px white;
+
+    transition:
+        transform 0.3s ease;
+
+    animation:
+        bgTwinkle ease-in-out infinite alternate;
+
+}
+
+
+@keyframes bgTwinkle {
+
+    from {
+        opacity: 0.15;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+
+}
+
+
+/* ==================================================
+   ستاره‌های ویژه
+================================================== */
+
+.special-stars {
+
+    position: absolute;
+
+    inset: 0;
+
+}
+
+.special-stars {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 50;
+
+    pointer-events: none;
+}
+
+
+.special-star {
+    pointer-events: auto;
+
+    position: absolute;
+
+    z-index: 51;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 34px;
+
+    height: 34px;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    filter:
+        drop-shadow(0 0 8px white)
+        drop-shadow(0 0 20px var(--purple));
+
+    animation:
+        specialFloat
+        ease-in-out
+        infinite alternate;
+
+    transition:
+        transform 0.3s,
+        filter 0.3s;
+}
+
+@keyframes specialFloat {
+
+    from {
+        transform:
+            translateY(-5px) rotate(-5deg);
+    }
+
+    to {
+        transform:
+            translateY(8px) rotate(5deg);
+    }
+
+}
+
+
+/* ==================================================
+   شهاب‌ها
+================================================== */
+
+.meteor {
+
+    position: absolute;
+
+    width: 120px;
+
+    height: 2px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            white);
+
+    border-radius: 50%;
+
+    transform:
+        rotate(-35deg);
+
+    opacity: 0;
+
+    animation:
+        meteorFly 2s linear forwards;
+
+}
+
+
+.meteor::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    top: -2px;
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 15px white,
+        0 0 30px var(--purple);
+
+}
+
+
+@keyframes meteorFly {
+
+    0% {
+
+        transform:
+            translate(0, 0) rotate(-35deg);
+
+        opacity: 0;
+
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translate(-500px, 500px) rotate(-35deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ==================================================
+       نوار ناوبری
+    ================================================== */
+
+.navbar {
+
+    position: fixed;
+
+    top: 18px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        min(1100px, 94%);
+
+    min-height: 62px;
+
+    z-index: 100;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding:
+        8px 12px 8px 18px;
+
+    background:
+        rgba(10, 8, 22, 0.62);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.3);
+
+}
+
+
+.logo {
+
+    direction: ltr;
+
+    font-family: Arial, sans-serif;
+
+    font-weight: 800;
+
+    font-size: 20px;
+
+    letter-spacing: 5px;
+
+    white-space: nowrap;
+
+}
+
+
+.logo span {
+
+    color:
+        var(--purple-light);
+
+    text-shadow:
+        0 0 15px var(--purple);
+
+}
+
+
+.navigation {
+
+    display: flex;
+
+    gap: 3px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+
+}
+
+
+.navigation::-webkit-scrollbar {
+    display: none;
+}
+
+
+.nav-button {
+
+    border: none;
+
+    background: transparent;
+
+    color:
+        var(--text-soft);
+
+    padding:
+        10px 12px;
+
+    border-radius: 15px;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        0.3s;
+
+}
+
+
+.nav-button:hover,
+.nav-button.active {
+
+    color: white;
+
+    background:
+        rgba(150, 130, 230, 0.14);
+
+}
+
+
+.sound-button {
+
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.03);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition:
+        0.3s;
+
+}
+
+
+.sound-button:hover {
+
+    transform: scale(1.08);
+
+    background:
+        rgba(150, 130, 230, 0.15);
+
+}
+
+
+/* ==================================================
+       محتوای اصلی
+    ================================================== */
+
+.main-content {
+
+    position: relative;
+
+    z-index: 20;
+
+    width: 100%;
+
+    height: 100vh;
+
+}
+
+
+.page-section {
+    position: absolute;
+
+    inset: 0;
+
+    display: none;
+
+    overflow-y: auto;
+
+    padding: 120px 25px 60px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(160,140,230,0.3)
+        transparent;
+
+    /* اجازه می‌دهد کلیک به ستاره‌های پشت صفحه برسد */
+    pointer-events: none;
+}
+
+
+.page-section.active-section {
+    display: block;
+
+    animation:
+        sectionIn 0.7s ease;
+}
+
+
+/* محتوای داخل صفحه همچنان قابل کلیک باشد */
+
+.page-section > *,
+.page-section button,
+.page-section input,
+.page-section a {
+    pointer-events: auto;
+}
+
+
+@keyframes sectionIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* ==================================================
+       خانه
+    ================================================== */
+
+.home-center {
+
+    min-height:
+        calc(100vh - 180px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+}
+
+
+.orbit {
+
+    position: relative;
+
+    width: 230px;
+
+    height: 230px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.dark-planet {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+
+        radial-gradient(circle at 35% 30%,
+            #3b315b,
+            #0c0915 65%,
+            #020107);
+
+    box-shadow:
+
+        0 0 40px rgba(130, 110, 220, 0.18),
+
+        inset -15px -10px 25px rgba(0, 0, 0, 0.7);
+
+}
+
+
+.dark-planet span {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 40px;
+
+    color: #d7d0ff;
+
+    text-shadow:
+        0 0 25px rgba(170, 150, 255, 0.6);
+
+}
+
+
+.orbit-ring {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    border:
+        1px solid rgba(160, 140, 230, 0.2);
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%) rotateX(65deg);
+
+}
+
+
+.ring-one {
+
+    width: 170px;
+    height: 170px;
+
+    animation:
+        orbitSpin 12s linear infinite;
+
+}
+
+
+.ring-two {
+
+    width: 215px;
+    height: 110px;
+
+    animation:
+        orbitSpin 17s linear infinite reverse;
+
+}
+
+
+.ring-three {
+
+    width: 230px;
+    height: 230px;
+
+    border-style: dashed;
+
+    opacity: 0.5;
+
+    animation:
+        orbitSpin 25s linear infinite;
+
+}
+
+
+@keyframes orbitSpin {
+
+    from {
+        transform:
+            translate(-50%, -50%) rotateX(65deg) rotateZ(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%) rotateX(65deg) rotateZ(360deg);
+    }
+
+}
+
+
+.section-eyebrow {
+
+    color:
+        var(--purple-light);
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.home-center h2 {
+
+    font-size:
+        clamp(45px, 8vw, 85px);
+
+    line-height: 1.2;
+
+    margin-bottom: 15px;
+
+}
+
+
+.home-center h2 span,
+.section-heading strong {
+
+    background:
+        linear-gradient(120deg,
+            #ffffff,
+            #9c8cff);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+
+.home-text {
+
+    max-width: 520px;
+
+    color:
+        var(--text-soft);
+
+    line-height: 2;
+
+    font-size: 16px;
+
+}
+
+
+.home-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 28px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+}
+
+
+/* ==================================================
+       دکمه شیشه‌ای
+    ================================================== */
+
+.glass-button {
+
+    border:
+        1px solid rgba(205, 195, 255, 0.25);
+
+    background:
+        rgba(35, 28, 60, 0.5);
+
+    color: white;
+
+    padding:
+        12px 22px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        0.3s;
+
+}
+
+
+.glass-button:hover {
+
+    transform:
+        translateY(-3px);
+
+    background:
+        rgba(100, 80, 170, 0.25);
+
+    box-shadow:
+        0 0 25px rgba(140, 120, 240, 0.15);
+
+}
+
+
+.glass-button.secondary {
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+}
+
+
+/* ==================================================
+       بخش‌های عمومی
+    ================================================== */
+
+.section-container {
+
+    width:
+        min(1050px, 100%);
+
+    margin:
+        0 auto;
+
+}
+
+
+.section-heading {
+
+    text-align: center;
+
+    max-width: 700px;
+
+    margin:
+        20px auto 35px;
+
+}
+
+
+.section-heading>span {
+
+    color:
+        var(--purple-light);
+
+    font-size: 13px;
+
+}
+
+
+.section-heading h2 {
+
+    font-size:
+        clamp(35px, 6vw, 65px);
+
+    line-height: 1.35;
+
+    margin:
+        10px 0 12px;
+
+}
+
+
+.section-heading p {
+
+    color:
+        var(--text-soft);
+
+    line-height: 2;
+
+}
+
+
+/* ==================================================
+       شمارنده ستاره
+    ================================================== */
+
+.star-counter {
+
+    width:
+        min(500px, 100%);
+
+    margin:
+        30px auto;
+
+    padding:
+        18px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 20px;
+
+    background:
+        rgba(20, 16, 38, 0.45);
+
+    backdrop-filter: blur(10px);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+.star-counter>div:first-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 80px;
+
+}
+
+
+#foundStars {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+}
+
+
+.star-counter small {
+
+    color:
+        var(--text-dark);
+
+}
+
+
+.counter-line {
+
+    flex: 1;
+
+    height: 5px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+}
+
+
+.counter-progress {
+
+    width: 0%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            #6859bd,
+            #d3cbff);
+
+    transition:
+        width 0.5s ease;
+
+}
+
+
+/* ==================================================
+       سیاره‌ها
+    ================================================== */
+
+.planet-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+    max-width: 900px;
+
+    margin:
+        0 auto;
+
+}
+
+
+.planet-card {
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(18, 14, 35, 0.5);
+
+    color: white;
+
+    border-radius: 25px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(12px);
+
+    transition:
+        transform 0.35s,
+        border 0.35s,
+        background 0.35s;
+
+}
+
+
+.planet-card:hover {
+
+    transform:
+        translateY(-10px);
+
+    background:
+        rgba(55, 45, 90, 0.3);
+
+    border-color:
+        rgba(190, 180, 255, 0.35);
+
+}
+
+
+.planet-image {
+
+    font-size: 75px;
+
+    margin-bottom: 15px;
+
+    filter:
+        drop-shadow(0 0 20px rgba(150, 130, 255, 0.4));
+
+}
+
+
+.planet-card h3 {
+
+    margin-bottom: 5px;
+
+}
+
+
+.planet-card p {
+
+    color:
+        var(--text-dark);
+
+    font-size: 13px;
+
+}
+
+
+/* ==================================================
+       بازی
+    ================================================== */
+
+.game-panel {
+
+    width:
+        min(800px, 100%);
+
+    margin:
+        0 auto;
+
+    padding:
+        20px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 25px;
+
+    background:
+        rgba(12, 9, 25, 0.6);
+
+    backdrop-filter:
+        blur(12px);
+
+}
+
+
+.game-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding:
+        5px 10px 15px;
+
+}
+
+
+.game-info div {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.game-info small {
+
+    color:
+        var(--text-dark);
+
+}
+
+
+.game-info strong {
+
+    font-size: 25px;
+
+}
+
+
+.game-area {
+
+    position: relative;
+
+    height:
+        min(55vh, 450px);
+
+    min-height: 330px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background:
+
+        radial-gradient(circle at center,
+            rgba(65, 45, 120, 0.16),
+            transparent 55%),
+
+        #03020a;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.05);
+
+}
+
+
+.game-start {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+
+.game-start>div {
+
+    font-size: 55px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.game-start h3 {
+
+    font-size: 25px;
+
+}
+
+
+.game-start p {
+
+    color:
+        var(--text-dark);
+
+    margin:
+        5px 0 20px;
+
+}
+
+
+.game-button {
+
+    border: none;
+
+    background:
+        linear-gradient(120deg,
+            #51449b,
+            #8b78e5);
+
+    color: white;
+
+    padding:
+        12px 25px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 25px rgba(120, 100, 220, 0.25);
+
+    transition:
+        0.3s;
+
+}
+
+
+.game-button:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+.game-star {
+
+    position: absolute;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    filter:
+        drop-shadow(0 0 10px white) drop-shadow(0 0 20px var(--purple));
+
+    animation:
+        gameStarPulse 0.8s infinite alternate;
+
+}
+
+
+@keyframes gameStarPulse {
+
+    from {
+        transform: scale(0.8);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+
+}
+
+
+.game-result {
+
+    text-align: center;
+
+    padding: 25px;
+
+}
+
+
+.game-result>div {
+
+    font-size: 45px;
+
+}
+
+
+.game-result h3 {
+
+    margin:
+        8px 0;
+
+}
+
+
+.game-result p {
+
+    color:
+        var(--text-soft);
+
+    margin-bottom: 15px;
+
+}
+
+
+/* ==================================================
+       ماه
+    ================================================== */
+
+.moon-section {
+
+    min-height:
+        calc(100vh - 190px);
+
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 90px;
+
+}
+
+
+.big-moon {
+
+    position: relative;
+
+    width:
+        clamp(220px, 35vw, 360px);
+
+    height:
+        clamp(220px, 35vw, 360px);
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(circle at 35% 30%,
+            #ffffff,
+            #c9c4d5 45%,
+            #777284 100%);
+
+    box-shadow:
+
+        0 0 40px rgba(220, 215, 240, 0.3),
+
+        0 0 100px rgba(140, 125, 210, 0.15);
+
+    overflow: hidden;
+
+}
+
+
+.moon-crater {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background:
+        rgba(70, 65, 80, 0.18);
+
+    box-shadow:
+        inset 5px 5px 10px rgba(40, 35, 50, 0.12);
+
+}
+
+
+.crater-one {
+
+    width: 70px;
+    height: 70px;
+
+    left: 20%;
+    top: 25%;
+
+}
+
+
+.crater-two {
+
+    width: 40px;
+    height: 40px;
+
+    right: 20%;
+    top: 18%;
+
+}
+
+
+.crater-three {
+
+    width: 90px;
+    height: 90px;
+
+    right: 18%;
+    bottom: 18%;
+
+}
+
+
+.crater-four {
+
+    width: 45px;
+    height: 45px;
+
+    left: 18%;
+    bottom: 22%;
+
+}
+
+
+.moon-text {
+
+    max-width: 430px;
+
+}
+
+
+.moon-text>span {
+
+    color:
+        var(--purple-light);
+
+    font-size: 13px;
+
+}
+
+
+.moon-text h2 {
+
+    font-size:
+        clamp(40px, 6vw, 65px);
+
+    margin:
+        10px 0 15px;
+
+}
+
+
+.moon-text strong {
+
+    color:
+        var(--purple-light);
+
+}
+
+
+.moon-text p {
+
+    color:
+        var(--text-soft);
+
+    line-height: 2.2;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* ==================================================
+       سیاه‌چاله
+    ================================================== */
+
+.black-hole-container {
+
+    min-height: 430px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.black-hole {
+
+    position: relative;
+
+    width: 240px;
+
+    height: 240px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    filter:
+        drop-shadow(0 0 35px rgba(120, 90, 220, 0.25));
+
+}
+
+
+.black-hole::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 15px;
+
+    border-radius: 50%;
+
+    background:
+        conic-gradient(from 0deg,
+            #5b3e9f,
+            #bdaaff,
+            #33205e,
+            #896ad5,
+            #4b2d83,
+            #bdaaff,
+            #5b3e9f);
+
+    animation:
+        blackHoleSpin 4s linear infinite;
+
+    filter:
+        blur(4px);
+
+}
+
+
+.black-hole span {
+
+    position: absolute;
+
+    inset: 48px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            #000000 45%,
+            #05030b 70%,
+            transparent 72%);
+
+    z-index: 2;
+
+}
+
+
+@keyframes blackHoleSpin {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+
+}
+
+
+.black-hole-container>p {
+
+    margin-top: 25px;
+
+    color:
+        var(--text-dark);
+
+}
+
+
+/* ==================================================
+       مودال‌ها
+    ================================================== */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 500;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0, 0, 10, 0.72);
+
+    backdrop-filter:
+        blur(12px);
+
+    animation:
+        modalFade 0.3s ease;
+
+}
+
+
+@keyframes modalFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+.modal-box {
+
+    position: relative;
+
+    width:
+        min(520px, 100%);
+
+    padding:
+        45px 35px 35px;
+
+    text-align: center;
+
+    border:
+        1px solid rgba(200, 190, 255, 0.25);
+
+    border-radius: 28px;
+
+    background:
+
+        radial-gradient(circle at 50% 0%,
+            rgba(100, 80, 180, 0.16),
+            transparent 45%),
+
+        rgba(15, 11, 30, 0.94);
+
+    box-shadow:
+        0 25px 100px rgba(0, 0, 0, 0.5);
+
+    animation:
+        modalBoxIn 0.45s ease;
+
+}
+
+
+@keyframes modalBoxIn {
+
+    from {
+
+        transform:
+            scale(0.8) translateY(20px);
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        transform:
+            scale(1) translateY(0);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+.modal-close {
+
+    position: absolute;
+
+    top: 12px;
+
+    left: 15px;
+
+    width: 35px;
+
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    color:
+        #aaa5bd;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+}
+
+
+.modal-star {
+
+    font-size: 50px;
+
+    margin-bottom: 15px;
+
+    color: white;
+
+    text-shadow:
+
+        0 0 10px white,
+
+        0 0 30px var(--purple);
+
+}
+
+
+.modal-label {
+
+    display: block;
+
+    color:
+        var(--purple-light);
+
+    font-size: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.modal-box p {
+
+    color:
+        #e8e4f4;
+
+    font-size: 18px;
+
+    line-height: 2.2;
+
+}
+
+
+.modal-box small {
+
+    display: block;
+
+    color:
+        var(--text-dark);
+
+    margin-top: 20px;
+
+}
+
+
+/* ==================================================
+       موبایل
+    ================================================== */
+
+@media (max-width: 800px) {
+
+    .navbar {
+
+        width: 96%;
+
+        top: 8px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        padding: 8px;
+
+    }
+
+
+    .logo {
+
+        width: 100%;
+
+        text-align: center;
+
+    }
+
+
+    .navigation {
+
+        width: 100%;
+
+        justify-content: flex-start;
+
+    }
+
+
+    .sound-button {
+
+        position: absolute;
+
+        top: 8px;
+
+        left: 8px;
+
+    }
+
+
+    .page-section {
+
+        padding:
+            145px 15px 50px;
+
+    }
+
+
+    .planet-grid {
+
+        grid-template-columns:
+            1fr;
+
+        max-width: 450px;
+
+    }
+
+
+    .moon-section {
+
+        flex-direction: column;
+
+        gap: 30px;
+
+        text-align: center;
+
+    }
+
+
+    .moon-text {
+
+        max-width: 600px;
+
+    }
+
+
+}
+
+
+@media (max-width: 500px) {
+
+    .intro h1 {
+
+        font-size: 70px;
+
+    }
+
+
+    .intro-small {
+
+        font-size: 11px;
+
+    }
+
+
+    .intro-description {
+
+        font-size: 14px;
+
+    }
+
+
+    .main-button {
+
+        padding:
+            12px 24px;
+
+    }
+
+
+    .home-center h2 {
+
+        font-size: 45px;
+
+    }
+
+
+    .home-text {
+
+        font-size: 14px;
+
+    }
+
+
+    .star-counter {
+
+        gap: 8px;
+
+        padding: 12px;
+
+    }
+
+
+    .modal-box {
+
+        padding:
+            40px 22px 25px;
+
+    }
+
+
+    .modal-box p {
+
+        font-size: 16px;
+
+    }
+
+}
+
+.page-section {
+    position: absolute;
+
+    inset: 0;
+
+    display: none;
+
+    overflow-y: auto;
+
+    padding: 120px 25px 60px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(160,140,230,0.3)
+        transparent;
+
+    /* اجازه می‌دهد کلیک به ستاره‌های پشت صفحه برسد */
+    pointer-events: none;
+}
+
+
+.page-section.active-section {
+    display: block;
+
+    animation:
+        sectionIn 0.7s ease;
+}
+
+
+/* محتوای داخل صفحه همچنان قابل کلیک باشد */
+
+.page-section > *,
+.page-section button,
+.page-section input,
+.page-section a {
+    pointer-events: auto;
+}
